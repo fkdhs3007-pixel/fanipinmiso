@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>파크골프 스코어카드</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+--border-color: #333333;
+--bg-color: #f8f9fa;
+}
+
+• {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
+-webkit-text-size-adjust: 100% !important;
+text-size-adjust: 100% !important;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+background-color: var(--bg-color);
+padding: 7px 4px;
+max-width: 440px;
+margin: 0 auto;
+}
+
+.card-container {
+background: #ffffff;
+border: 2px solid var(--border-color);
+padding: 9px 5px 7px 5px;
+border-radius: 6px;
+position: relative;
+width: 100%;
+}
+
+.lock-banner {
+display: none;
+background-color: #fff3cd;
+color: #856404;
+border: 1px solid #ffeeba;
+text-align: center;
+padding: 6px;
+font-size: 13px;
+font-weight: bold;
+border-radius: 4px;
+margin-bottom: 6px;
+}
+
+h1 {
+text-align: center;
+font-size: 21px;
+font-weight: bold;
+margin-bottom: 8px;
+line-height: 1.2;
+}
+
+.info-area {
+display: flex !important;
+justify-content: space-between !important;
+align-items: center !important;
+font-size: 13px;
+font-weight: bold;
+color: #333;
+margin-bottom: 6px;
+padding: 0 2px;
+width: 100%;
+gap: 4px;
+}
+
+.info-item {
+display: flex;
+align-items: center;
+white-space: nowrap;
+height: 24px;
+}
+
+.info-item.flex-grow {
+flex: 1;
+min-width: 0;
+}
+
+.info-item label {
+white-space: nowrap !important;
+margin-right: 2px;
+flex-shrink: 0;
+font-size: 13px;
+line-height: 24px;
+}
+
+.info-input, .info-select {
+border: none !important;
+border-bottom: 1px solid #999 !important;
+background: transparent !important;
+font-size: 13px !important;
+font-weight: bold !important;
+color: #333 !important;
+outline: none !important;
+padding: 0 1px !important;
+height: 22px !important;
+line-height: 22px !important;
+}
+
+#course-name { width: 100% !important; min-width: 50px !important; text-align: left !important; }
+#course-select { width: 50px !important; text-align: center !important; cursor: pointer; padding: 0 !important; flex-shrink: 0; }
+#course-name::placeholder { color: #b0b0b0; font-weight: normal; }
+#game-date { width: 100% !important; min-width: 65px !important; text-align: right !important; }
+
+.mode-bar {
+display: flex;
+gap: 5px;
+margin-bottom: 6px;
+}
+
+.mode-btn {
+flex: 1;
+padding: 7px 2px;
+font-size: 12px;
+font-weight: bold;
+border-radius: 5px;
+border: 1.5px solid #bbb;
+background: #fff;
+color: #555;
+cursor: pointer;
+touch-action: manipulation;
+}
+
+.mode-btn.active-plus {
+border-color: #3E7F3A;
+background-color: #e8f5e9;
+color: #2e7d32;
+}
+
+.mode-btn.active-minus {
+border-color: #c62828;
+background-color: #ffebee;
+color: #c62828;
+}
+
+.table-wrapper { overflow-x: hidden; width: 100%; }
+
+table {
+width: 100%;
+table-layout: fixed;
+border-collapse: collapse;
+text-align: center;
+font-size: 13px;
+}
+
+th, td {
+border: 1px solid var(--border-color);
+padding: 0;
+height: 36px;
+vertical-align: middle;
+word-break: keep-all;
+}
+
+th { background-color: #f1f3f5; font-weight: bold; }
+.th-hole-header { font-size: 11px; line-height: 1.1; }
+.th-sub-text { font-size: 8.5px; font-weight: bold; color: #555; display: block; margin-top: 1px; }
+
+input[type="number"]:not(.par-val), input[type="text"] {
+width: 100%;
+height: 100%;
+border: none;
+text-align: center;
+font-size: 13px;
+background: transparent;
+outline: none;
+padding: 0;
+}
+
+input.par-val {
+width: 100%;
+height: 100%;
+border: none;
+text-align: center;
+font-size: 12px;
+font-weight: bold;
+color: #333 !important;
+outline: none;
+padding: 0;
+}
+
+.split-td {
+padding: 0 !important;
+cursor: pointer;
+user-select: none;
+-webkit-user-select: none;
+touch-action: manipulation;
+}
+
+.split-wrap {
+display: flex;
+width: 100%;
+height: 100%;
+min-height: 34px;
+align-items: stretch;
+pointer-events: none;
+}
+
+.tally-box {
+width: 58%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: wrap;
+gap: 1px;
+border-right: 1px dashed #999;
+padding: 1px;
+}
+
+.split-td:active .tally-box {
+background-color: #e8f0fe;
+}
+
+.tally-svg { width: 17px; height: 17px; display: block; }
+.score-a-td .tally-svg line { stroke: #3E7F3A; stroke-width: 3.6; stroke-linecap: round; }
+.score-b-td .tally-svg line { stroke: #7A3DB8; stroke-width: 3.6; stroke-linecap: round; }
+
+.num-box {
+width: 42%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.score-input {
+width: 100% !important;
+height: 100% !important;
+border: none !important;
+background: transparent !important;
+text-align: center !important;
+font-size: 15px !important;
+font-weight: bold !important;
+outline: none !important;
+padding: 0 !important;
+}
+
+input.score-a { color: #3E7F3A !important; -webkit-text-fill-color: #3E7F3A !important; }
+input.score-b { color: #7A3DB8 !important; -webkit-text-fill-color: #7A3DB8 !important; }
+.b-course-bg { background-color: #f5f9fd !important; }
+input:disabled, select:disabled { opacity: 1 !important; }
+
+input.hole-in-one,
+input.score-a.hole-in-one,
+input.score-b.hole-in-one {
+color: #d32f2f !important;
+-webkit-text-fill-color: #d32f2f !important;
+font-weight: 900 !important;
+font-size: 16px !important;
+}
+
+.player-name-input { font-weight: bold !important; font-size: 13px; }
+.player-name-input::placeholder { color: #a0a0a0; font-weight: normal; }
+.sub-header { font-size: 12px; font-weight: bold; color: #333; background-color: #fafafa; }
+
+.sum-label {
+font-size: 11.5px !important;
+letter-spacing: -0.5px;
+white-space: nowrap;
+}
+
+.sum-9-row { background-color: #f8f9fa; height: 36px !important; }
+.sum-9-row td { height: 36px !important; line-height: 36px; font-size: 13px !important; font-weight: bold !important; }
+.sum-total-row { background-color: #fff5f5; font-weight: bold; color: #d32f2f; height: 38px !important; }
+.sum-total-row td { font-size: 13px !important; font-weight: 800; height: 38px !important; line-height: 38px; }
+td.sum-val { font-size: 15px !important; font-weight: bold !important; }
+.rank-row { background-color: #fffde7; font-weight: bold; color: #333; height: 34px !important; }
+.rank-row td { font-size: 13px !important; font-weight: bold; height: 34px !important; line-height: 34px; }
+td.rank-val { font-size: 15px !important; font-weight: bold !important; }
+
+.btn-group {
+margin-top: 10px;
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.btn {
+flex: 1;
+padding: 11px 2px;
+border: 1px solid #ccc;
+border-radius: 6px;
+background-color: #ffffff;
+font-size: 13px;
+font-weight: bold;
+cursor: pointer;
+white-space: nowrap;
+touch-action: manipulation;
+}
+
+.btn-lock { background-color: #e3f2fd; color: #1565c0; border-color: #90caf9; }
+.btn-lock.locked { background-color: #fff3e0; color: #e65100; border-color: #ffcc80; }
+.btn-save { background-color: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+.btn-reset { background-color: #ffebee; color: #c62828; border-color: #ef9a9a; }
+</style>
+</head>
+<body>
+
+<div class="card-container" id="capture-area">
+<div class="lock-banner" id="lock-banner">🔒 현재 스코어카드가 잠겨있습니다. (수정 불가)</div>
+<h1>파크골프 스코어카드</h1>
+
+<div class="info-area">
+<div class="info-item flex-grow">
+<label for="course-name">⛳ 구장:</label>
+<input type="text" id="course-name" class="info-input" placeholder="파크골프장명">
+</div>
+<div class="info-item">
+<label for="course-select">🚩</label>
+<select id="course-select" class="info-select">
+<option value="A-B">A-B</option>
+<option value="C-D">C-D</option>
+<option value="E-F">E-F</option>
+<option value="G-H">G-H</option>
+</select>
+</div>
+<div class="info-item flex-grow" style="justify-content: flex-end;">
+<label for="game-date">📅 날짜:</label>
+<input type="text" id="game-date" class="info-input">
+</div>
+</div>
+
+<div class="mode-bar" id="mode-bar">
+<button type="button" class="mode-btn active-plus" id="btn-mode-plus">➕ 터치 시 +1획 (正)</button>
+<button type="button" class="mode-btn" id="btn-mode-minus">➖ 터치 시 -1획 (지우기)</button>
+</div>
+
+<div class="table-wrapper">
+<table>
+<colgroup>
+<col style="width: 6%;">
+<col style="width: 5%;">
+<col style="width: 5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+<col style="width: 10.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="th-hole-header" id="th-hole-box" rowspan="2">홀<span class="th-sub-text">NO</span></th>
+<th class="th-hole-header" colspan="2">파<span class="th-sub-text">PAR</span></th>
+<th colspan="2"><input type="text" class="player-name-input" id="p1-name" placeholder="이름"></th>
+<th colspan="2"><input type="text" class="player-name-input" id="p2-name" placeholder="이름"></th>
+<th colspan="2"><input type="text" class="player-name-input" id="p3-name" placeholder="이름"></th>
+<th colspan="2"><input type="text" class="player-name-input" id="p4-name" placeholder="이름"></th>
+</tr>
+<tr class="sub-header">
+<th class="lbl-c1">A</th><th class="b-course-bg lbl-c2">B</th>
+<th class="lbl-c1">A</th><th class="b-course-bg lbl-c2">B</th>
+<th class="lbl-c1">A</th><th class="b-course-bg lbl-c2">B</th>
+<th class="lbl-c1">A</th><th class="b-course-bg lbl-c2">B</th>
+<th class="lbl-c1">A</th><th class="b-course-bg lbl-c2">B</th>
+</tr>
+</thead>
+<tbody id="score-tbody"></tbody>
+<tfoot>
+<tr class="sum-9-row">
+<td colspan="3" class="sum-label">9홀합계</td>
+<td id="s1a" class="sum-val">0</td><td id="s1b" class="b-course-bg sum-val">0</td>
+<td id="s2a" class="sum-val">0</td><td id="s2b" class="b-course-bg sum-val">0</td>
+<td id="s3a" class="sum-val">0</td><td id="s3b" class="b-course-bg sum-val">0</td>
+<td id="s4a" class="sum-val">0</td><td id="s4b" class="b-course-bg sum-val">0</td>
+</tr>
+<tr class="sum-total-row">
+<td colspan="3" class="sum-label">18홀합계</td>
+<td colspan="2" id="t1" class="sum-val">0</td>
+<td colspan="2" id="t2" class="sum-val">0</td>
+<td colspan="2" id="t3" class="sum-val">0</td>
+<td colspan="2" id="t4" class="sum-val">0</td>
+</tr>
+<tr class="rank-row">
+<td colspan="3" class="sum-label">순위</td>
+<td colspan="2" id="r1" class="rank-val"></td>
+<td colspan="2" id="r2" class="rank-val"></td>
+<td colspan="2" id="r3" class="rank-val"></td>
+<td colspan="2" id="r4" class="rank-val"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+
+<div class="btn-group">
+<button type="button" class="btn btn-lock" id="btn-lock">🔒 화면 잠금</button>
+<button type="button" class="btn btn-save" id="btn-save">📸 사진으로 저장</button>
+<button type="button" class="btn btn-reset" id="btn-reset">전체 초기화</button>
+</div>
+
+<script>
+(function() {
+var isLocked = false;
+var touchMode = 1;
+var TOTAL_PLAYERS = 4;
+var COURSES = ['a', 'b'];
+var STORAGE_KEY = 'parkgolf_scorecard_jeong_v2';
+
+function getTodayDateString() {
+var today = new Date();
+return today.getFullYear() + '.' + (today.getMonth() + 1) + '.' + today.getDate();
+}
+
+function buildRows() {
+var tbody = document.getElementById('score-tbody');
+var html = '';
+for (var h = 1; h <= 9; h++) {
+html += '<tr>';
+html += '<td><b>' + h + '</b></td>';
+html += '<td style="background-color:#f5faf5;"><input type="number" class="par-val par-a" style="background-color:#f5faf5;"></td>';
+html += '<td style="background-color:#fff6f8;"><input type="number" class="par-val par-b" style="background-color:#fff6f8;"></td>';
+for (var p = 1; p <= 4; p++) {
+html += '<td class="split-td score-a-td"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'a score-a score-input" readonly></div></div></td>';
+html += '<td class="split-td score-b-td b-course-bg"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'b score-b score-input" readonly></div></div></td>';
+}
+html += '</tr>';
+}
+tbody.innerHTML = html;
+}
+
+function drawJeongSVG(strokes) {
+var lines = '';
+if (strokes >= 1) lines += '<line x1="5" y1="6" x2="35" y2="6" />';
+if (strokes >= 2) lines += '<line x1="20" y1="6" x2="20" y2="34" />';
+if (strokes >= 3) lines += '<line x1="20" y1="19" x2="33" y2="19" />';
+if (strokes >= 4) lines += '<line x1="10" y1="17" x2="10" y2="34" />';
+if (strokes >= 5) lines += '<line x1="4" y1="34" x2="36" y2="34" />';
+return '<svg class="tally-svg" viewBox="0 0 40 40">' + lines + '</svg>';
+}
+
+function getTallyHTML(count) {
+if (!count || count <= 0) return '';
+var html = '';
+var full = Math.floor(count / 5);
+var rem = count % 5;
+for (var i = 0; i < full; i++) html += drawJeongSVG(5);
+if (rem > 0) html += drawJeongSVG(rem);
+return html;
+}
+
+function renderAllTallies() {
+var cells = document.querySelectorAll('.split-td');
+for (var i = 0; i < cells.length; i++) {
+var input = cells[i].querySelector('input.score-input');
+var tallyBox = cells[i].querySelector('.tally-box');
+var val = parseInt(input.value, 10);
+tallyBox.innerHTML = (!isNaN(val) && val > 0) ? getTallyHTML(val) : '';
+}
+}
+
+function updateCourseHeaders() {
+var parts = document.getElementById('course-select').value.split('-');
+var c1 = document.getElementsByClassName('lbl-c1');
+var c2 = document.getElementsByClassName('lbl-c2');
+for (var i = 0; i < c1.length; i++) c1[i].innerText = parts[0];
+for (var j = 0; j < c2.length; j++) c2[j].innerText = parts[1];
+}
+
+function checkHoleInOneColor() {
+var numInputs = document.querySelectorAll('input.score-input');
+for (var i = 0; i < numInputs.length; i++) {
+var raw = numInputs[i].value ? String(numInputs[i].value).trim() : '';
+if (raw === '1') {
+numInputs[i].classList.add('hole-in-one');
+} else {
+numInputs[i].classList.remove('hole-in-one');
+}
+}
+}
+
+function getSum(cls) {
+var list = document.getElementsByClassName(cls);
+var total = 0;
+for (var i = 0; i < list.length; i++) {
+var v = parseInt(list[i].value, 10);
+if (!isNaN(v)) total += v;
+}
+return total;
+}
+
+function getPlayerScoresReverse(p) {
+var arr = [];
+for (var c = COURSES.length - 1; c >= 0; c--) {
+var list = document.getElementsByClassName('p' + p + COURSES[c]);
+for (var i = list.length - 1; i >= 0; i--) {
+var v = parseInt(list[i].value, 10);
+arr.push(isNaN(v) ? 0 : v);
+}
+}
+return arr;
+}
+
+function calc() {
+var playerData = [];
+var hasScores = false;
+for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+var total18 = 0;
+for (var c = 0; c < COURSES.length; c++) {
+var sum = getSum('p' + p + COURSES[c]);
+document.getElementById('s' + p + COURSES[c]).innerText = sum;
+total18 += sum;
+}
+document.getElementById('t' + p).innerText = total18;
+playerData.push({ player: p, score: total18, holesReverse: getPlayerScoresReverse(p) });
+if (total18 > 0) hasScores = true;
+}
+if (hasScores) {
+var totalHoles = COURSES.length * 9;
+var sorted = playerData.slice().sort(function(a, b) {
+if (a.score !== b.score) return a.score - b.score;
+for (var h = 0; h < totalHoles; h++) {
+if (a.holesReverse[h] !== b.holesReverse[h]) return a.holesReverse[h] - b.holesReverse[h];
+}
+return 0;
+});
+var ranks = {};
+var currentRank = 1;
+for (var i = 0; i < sorted.length; i++) {
+if (i > 0) {
+var same = sorted[i].score === sorted[i - 1].score;
+if (same) {
+for (var h = 0; h < totalHoles; h++) {
+if (sorted[i].holesReverse[h] !== sorted[i - 1].holesReverse[h]) { same = false; break; }
+}
+}
+if (!same) currentRank = i + 1;
+}
+ranks[sorted[i].player] = currentRank;
+}
+for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+document.getElementById('r' + p).innerText = ranks[p];
+}
+} else {
+for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+document.getElementById('r' + p).innerText = '';
+}
+}
+}
+
+function saveData() {
+try {
+var inputs = document.getElementsByTagName('input');
+var data = {};
+for (var i = 0; i < inputs.length; i++) data[i] = inputs[i].value;
+data.course_select = document.getElementById('course-select').value;
+localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+} catch (e) {}
+}
+
+function loadData() {
+try {
+var saved = localStorage.getItem(STORAGE_KEY);
+if (!saved) return;
+var data = JSON.parse(saved);
+var inputs = document.getElementsByTagName('input');
+for (var i = 0; i < inputs.length; i++) {
+if (data[i] !== undefined) inputs[i].value = data[i];
+}
+if (data.course_select) document.getElementById('course-select').value = data.course_select;
+} catch (e) {}
+}
+
+function onInputChange() {
+checkHoleInOneColor();
+calc();
+saveData();
+}
+
+function setTouchMode(m) {
+if (isLocked) return;
+touchMode = m;
+document.getElementById('btn-mode-plus').className = m === 1 ? 'mode-btn active-plus' : 'mode-btn';
+document.getElementById('btn-mode-minus').className = m === -1 ? 'mode-btn active-minus' : 'mode-btn';
+}
+
+function toggleLock() {
+isLocked = !isLocked;
+var inputs = document.getElementsByTagName('input');
+var selects = document.getElementsByTagName('select');
+for (var i = 0; i < inputs.length; i++) inputs[i].disabled = isLocked;
+for (var j = 0; j < selects.length; j++) selects[j].disabled = isLocked;
+var btnLock = document.getElementById('btn-lock');
+var banner = document.getElementById('lock-banner');
+if (isLocked) {
+btnLock.innerText = '🔓 잠금 해제';
+btnLock.classList.add('locked');
+banner.style.display = 'block';
+} else {
+btnLock.innerText = '🔒 화면 잠금';
+btnLock.classList.remove('locked');
+banner.style.display = 'none';
+}
+}
+
+function resetForm() {
+if (isLocked) { alert("화면이 잠겨 있습니다. '잠금 해제' 후 초기화해 주세요."); return; }
+if (!confirm("모든 스코어, 이름, 구장 정보를 초기화하시겠습니까?")) return;
+try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+var inputs = document.getElementsByTagName('input');
+for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
+document.getElementById('course-select').value = 'A-B';
+document.getElementById('game-date').value = getTodayDateString();
+updateCourseHeaders();
+renderAllTallies();
+checkHoleInOneColor();
+calc();
+saveData();
+}
+
+function saveAsImage() {
+if (typeof html2canvas === 'undefined') {
+alert('이미지 저장 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+return;
+}
+var area = document.getElementById('capture-area');
+var modeBar = document.getElementById('mode-bar');
+modeBar.style.display = 'none';
+html2canvas(area, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(function(canvas) {
+modeBar.style.display = 'flex';
+var link = document.createElement('a');
+link.download = '파크골프_바를정_' + getTodayDateString() + '.jpg';
+link.href = canvas.toDataURL('image/jpeg', 0.95);
+link.click();
+}).catch(function() {
+modeBar.style.display = 'flex';
+alert('이미지 저장 중 오류가 발생했습니다.');
+});
+}
+
+// 초기화 실행
+buildRows();
+loadData();
+if (!document.getElementById('game-date').value) {
+document.getElementById('game-date').value = getTodayDateString();
+}
+updateCourseHeaders();
+renderAllTallies();
+checkHoleInOneColor();
+calc();
+
+// 이벤트 연결
+document.getElementById('btn-mode-plus').addEventListener('click', function() { setTouchMode(1); });
+document.getElementById('btn-mode-minus').addEventListener('click', function() { setTouchMode(-1); });
+document.getElementById('btn-lock').addEventListener('click', toggleLock);
+document.getElementById('btn-save').addEventListener('click', saveAsImage);
+document.getElementById('btn-reset').addEventListener('click', resetForm);
+document.getElementById('course-select').addEventListener('change', function() { updateCourseHeaders(); saveData(); });
+document.getElementById('course-name').addEventListener('input', saveData);
+document.getElementById('game-date').addEventListener('input', saveData);
+
+var nameInputs = document.querySelectorAll('.player-name-input');
+for (var n = 0; n < nameInputs.length; n++) {
+nameInputs[n].addEventListener('input', saveData);
+}
+
+var parInputs = document.querySelectorAll('.par-val');
+for (var q = 0; q < parInputs.length; q++) {
+parInputs[q].addEventListener('input', onInputChange);
+}
+
+document.getElementById('score-tbody').addEventListener('click', function(e) {
+if (isLocked) return;
+var td = e.target.closest('.split-td');
+if (!td) return;
+var input = td.querySelector('input.score-input');
+var tallyBox = td.querySelector('.tally-box');
+var cur = parseInt(input.value, 10);
+if (isNaN(cur)) cur = 0;
+var next = cur + touchMode;
+if (next < 0) next = 0;
+if (next > 12) next = 12;
+input.value = next === 0 ? '' : next;
+tallyBox.innerHTML = getTallyHTML(next);
+onInputChange();
+});
+})();
+</script>
+
+</body>
+</html>
+
