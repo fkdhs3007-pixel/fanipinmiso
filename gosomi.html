@@ -11,7 +11,7 @@
 --bg-color: #f8f9fa;
 }
 
-• {
+* {
 box-sizing: border-box;
 margin: 0;
 padding: 0;
@@ -405,234 +405,234 @@ var COURSES = ['a', 'b'];
 var STORAGE_KEY = 'parkgolf_scorecard_jeong_v2';
 
 function getTodayDateString() {
-var today = new Date();
-return today.getFullYear() + '.' + (today.getMonth() + 1) + '.' + today.getDate();
+  var today = new Date();
+  return today.getFullYear() + '.' + (today.getMonth() + 1) + '.' + today.getDate();
 }
 
 function buildRows() {
-var tbody = document.getElementById('score-tbody');
-var html = '';
-for (var h = 1; h <= 9; h++) {
-html += '<tr>';
-html += '<td><b>' + h + '</b></td>';
-html += '<td style="background-color:#f5faf5;"><input type="number" class="par-val par-a" style="background-color:#f5faf5;"></td>';
-html += '<td style="background-color:#fff6f8;"><input type="number" class="par-val par-b" style="background-color:#fff6f8;"></td>';
-for (var p = 1; p <= 4; p++) {
-html += '<td class="split-td score-a-td"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'a score-a score-input" readonly></div></div></td>';
-html += '<td class="split-td score-b-td b-course-bg"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'b score-b score-input" readonly></div></div></td>';
-}
-html += '</tr>';
-}
-tbody.innerHTML = html;
+  var tbody = document.getElementById('score-tbody');
+  var html = '';
+  for (var h = 1; h <= 9; h++) {
+    html += '<tr>';
+    html += '<td><b>' + h + '</b></td>';
+    html += '<td style="background-color:#f5faf5;"><input type="number" class="par-val par-a" style="background-color:#f5faf5;"></td>';
+    html += '<td style="background-color:#fff6f8;"><input type="number" class="par-val par-b" style="background-color:#fff6f8;"></td>';
+    for (var p = 1; p <= 4; p++) {
+      html += '<td class="split-td score-a-td"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'a score-a score-input" readonly></div></div></td>';
+      html += '<td class="split-td score-b-td b-course-bg"><div class="split-wrap"><div class="tally-box"></div><div class="num-box"><input type="number" class="p' + p + 'b score-b score-input" readonly></div></div></td>';
+    }
+    html += '</tr>';
+  }
+  tbody.innerHTML = html;
 }
 
 function drawJeongSVG(strokes) {
-var lines = '';
-if (strokes >= 1) lines += '<line x1="5" y1="6" x2="35" y2="6" />';
-if (strokes >= 2) lines += '<line x1="20" y1="6" x2="20" y2="34" />';
-if (strokes >= 3) lines += '<line x1="20" y1="19" x2="33" y2="19" />';
-if (strokes >= 4) lines += '<line x1="10" y1="17" x2="10" y2="34" />';
-if (strokes >= 5) lines += '<line x1="4" y1="34" x2="36" y2="34" />';
-return '<svg class="tally-svg" viewBox="0 0 40 40">' + lines + '</svg>';
+  var lines = '';
+  if (strokes >= 1) lines += '<line x1="5" y1="6" x2="35" y2="6" />';
+  if (strokes >= 2) lines += '<line x1="20" y1="6" x2="20" y2="34" />';
+  if (strokes >= 3) lines += '<line x1="20" y1="19" x2="33" y2="19" />';
+  if (strokes >= 4) lines += '<line x1="10" y1="17" x2="10" y2="34" />';
+  if (strokes >= 5) lines += '<line x1="4" y1="34" x2="36" y2="34" />';
+  return '<svg class="tally-svg" viewBox="0 0 40 40">' + lines + '</svg>';
 }
 
 function getTallyHTML(count) {
-if (!count || count <= 0) return '';
-var html = '';
-var full = Math.floor(count / 5);
-var rem = count % 5;
-for (var i = 0; i < full; i++) html += drawJeongSVG(5);
-if (rem > 0) html += drawJeongSVG(rem);
-return html;
+  if (!count || count <= 0) return '';
+  var html = '';
+  var full = Math.floor(count / 5);
+  var rem = count % 5;
+  for (var i = 0; i < full; i++) html += drawJeongSVG(5);
+  if (rem > 0) html += drawJeongSVG(rem);
+  return html;
 }
 
 function renderAllTallies() {
-var cells = document.querySelectorAll('.split-td');
-for (var i = 0; i < cells.length; i++) {
-var input = cells[i].querySelector('input.score-input');
-var tallyBox = cells[i].querySelector('.tally-box');
-var val = parseInt(input.value, 10);
-tallyBox.innerHTML = (!isNaN(val) && val > 0) ? getTallyHTML(val) : '';
-}
+  var cells = document.querySelectorAll('.split-td');
+  for (var i = 0; i < cells.length; i++) {
+    var input = cells[i].querySelector('input.score-input');
+    var tallyBox = cells[i].querySelector('.tally-box');
+    var val = parseInt(input.value, 10);
+    tallyBox.innerHTML = (!isNaN(val) && val > 0) ? getTallyHTML(val) : '';
+  }
 }
 
 function updateCourseHeaders() {
-var parts = document.getElementById('course-select').value.split('-');
-var c1 = document.getElementsByClassName('lbl-c1');
-var c2 = document.getElementsByClassName('lbl-c2');
-for (var i = 0; i < c1.length; i++) c1[i].innerText = parts[0];
-for (var j = 0; j < c2.length; j++) c2[j].innerText = parts[1];
+  var parts = document.getElementById('course-select').value.split('-');
+  var c1 = document.getElementsByClassName('lbl-c1');
+  var c2 = document.getElementsByClassName('lbl-c2');
+  for (var i = 0; i < c1.length; i++) c1[i].innerText = parts[0];
+  for (var j = 0; j < c2.length; j++) c2[j].innerText = parts[1];
 }
 
 function checkHoleInOneColor() {
-var numInputs = document.querySelectorAll('input.score-input');
-for (var i = 0; i < numInputs.length; i++) {
-var raw = numInputs[i].value ? String(numInputs[i].value).trim() : '';
-if (raw === '1') {
-numInputs[i].classList.add('hole-in-one');
-} else {
-numInputs[i].classList.remove('hole-in-one');
-}
-}
+  var numInputs = document.querySelectorAll('input.score-input');
+  for (var i = 0; i < numInputs.length; i++) {
+    var raw = numInputs[i].value ? String(numInputs[i].value).trim() : '';
+    if (raw === '1') {
+      numInputs[i].classList.add('hole-in-one');
+    } else {
+      numInputs[i].classList.remove('hole-in-one');
+    }
+  }
 }
 
 function getSum(cls) {
-var list = document.getElementsByClassName(cls);
-var total = 0;
-for (var i = 0; i < list.length; i++) {
-var v = parseInt(list[i].value, 10);
-if (!isNaN(v)) total += v;
-}
-return total;
+  var list = document.getElementsByClassName(cls);
+  var total = 0;
+  for (var i = 0; i < list.length; i++) {
+    var v = parseInt(list[i].value, 10);
+    if (!isNaN(v)) total += v;
+  }
+  return total;
 }
 
 function getPlayerScoresReverse(p) {
-var arr = [];
-for (var c = COURSES.length - 1; c >= 0; c--) {
-var list = document.getElementsByClassName('p' + p + COURSES[c]);
-for (var i = list.length - 1; i >= 0; i--) {
-var v = parseInt(list[i].value, 10);
-arr.push(isNaN(v) ? 0 : v);
-}
-}
-return arr;
+  var arr = [];
+  for (var c = COURSES.length - 1; c >= 0; c--) {
+    var list = document.getElementsByClassName('p' + p + COURSES[c]);
+    for (var i = list.length - 1; i >= 0; i--) {
+      var v = parseInt(list[i].value, 10);
+      arr.push(isNaN(v) ? 0 : v);
+    }
+  }
+  return arr;
 }
 
 function calc() {
-var playerData = [];
-var hasScores = false;
-for (var p = 1; p <= TOTAL_PLAYERS; p++) {
-var total18 = 0;
-for (var c = 0; c < COURSES.length; c++) {
-var sum = getSum('p' + p + COURSES[c]);
-document.getElementById('s' + p + COURSES[c]).innerText = sum;
-total18 += sum;
-}
-document.getElementById('t' + p).innerText = total18;
-playerData.push({ player: p, score: total18, holesReverse: getPlayerScoresReverse(p) });
-if (total18 > 0) hasScores = true;
-}
-if (hasScores) {
-var totalHoles = COURSES.length * 9;
-var sorted = playerData.slice().sort(function(a, b) {
-if (a.score !== b.score) return a.score - b.score;
-for (var h = 0; h < totalHoles; h++) {
-if (a.holesReverse[h] !== b.holesReverse[h]) return a.holesReverse[h] - b.holesReverse[h];
-}
-return 0;
-});
-var ranks = {};
-var currentRank = 1;
-for (var i = 0; i < sorted.length; i++) {
-if (i > 0) {
-var same = sorted[i].score === sorted[i - 1].score;
-if (same) {
-for (var h = 0; h < totalHoles; h++) {
-if (sorted[i].holesReverse[h] !== sorted[i - 1].holesReverse[h]) { same = false; break; }
-}
-}
-if (!same) currentRank = i + 1;
-}
-ranks[sorted[i].player] = currentRank;
-}
-for (var p = 1; p <= TOTAL_PLAYERS; p++) {
-document.getElementById('r' + p).innerText = ranks[p];
-}
-} else {
-for (var p = 1; p <= TOTAL_PLAYERS; p++) {
-document.getElementById('r' + p).innerText = '';
-}
-}
+  var playerData = [];
+  var hasScores = false;
+  for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+    var total18 = 0;
+    for (var c = 0; c < COURSES.length; c++) {
+      var sum = getSum('p' + p + COURSES[c]);
+      document.getElementById('s' + p + COURSES[c]).innerText = sum;
+      total18 += sum;
+    }
+    document.getElementById('t' + p).innerText = total18;
+    playerData.push({ player: p, score: total18, holesReverse: getPlayerScoresReverse(p) });
+    if (total18 > 0) hasScores = true;
+  }
+  if (hasScores) {
+    var totalHoles = COURSES.length * 9;
+    var sorted = playerData.slice().sort(function(a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      for (var h = 0; h < totalHoles; h++) {
+        if (a.holesReverse[h] !== b.holesReverse[h]) return a.holesReverse[h] - b.holesReverse[h];
+      }
+      return 0;
+    });
+    var ranks = {};
+    var currentRank = 1;
+    for (var i = 0; i < sorted.length; i++) {
+      if (i > 0) {
+        var same = sorted[i].score === sorted[i - 1].score;
+        if (same) {
+          for (var h = 0; h < totalHoles; h++) {
+            if (sorted[i].holesReverse[h] !== sorted[i - 1].holesReverse[h]) { same = false; break; }
+          }
+        }
+        if (!same) currentRank = i + 1;
+      }
+      ranks[sorted[i].player] = currentRank;
+    }
+    for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+      document.getElementById('r' + p).innerText = ranks[p];
+    }
+  } else {
+    for (var p = 1; p <= TOTAL_PLAYERS; p++) {
+      document.getElementById('r' + p).innerText = '';
+    }
+  }
 }
 
 function saveData() {
-try {
-var inputs = document.getElementsByTagName('input');
-var data = {};
-for (var i = 0; i < inputs.length; i++) data[i] = inputs[i].value;
-data.course_select = document.getElementById('course-select').value;
-localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-} catch (e) {}
+  try {
+    var inputs = document.getElementsByTagName('input');
+    var data = {};
+    for (var i = 0; i < inputs.length; i++) data[i] = inputs[i].value;
+    data.course_select = document.getElementById('course-select').value;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {}
 }
 
 function loadData() {
-try {
-var saved = localStorage.getItem(STORAGE_KEY);
-if (!saved) return;
-var data = JSON.parse(saved);
-var inputs = document.getElementsByTagName('input');
-for (var i = 0; i < inputs.length; i++) {
-if (data[i] !== undefined) inputs[i].value = data[i];
-}
-if (data.course_select) document.getElementById('course-select').value = data.course_select;
-} catch (e) {}
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    var data = JSON.parse(saved);
+    var inputs = document.getElementsByTagName('input');
+    for (var i = 0; i < inputs.length; i++) {
+      if (data[i] !== undefined) inputs[i].value = data[i];
+    }
+    if (data.course_select) document.getElementById('course-select').value = data.course_select;
+  } catch (e) {}
 }
 
 function onInputChange() {
-checkHoleInOneColor();
-calc();
-saveData();
+  checkHoleInOneColor();
+  calc();
+  saveData();
 }
 
 function setTouchMode(m) {
-if (isLocked) return;
-touchMode = m;
-document.getElementById('btn-mode-plus').className = m === 1 ? 'mode-btn active-plus' : 'mode-btn';
-document.getElementById('btn-mode-minus').className = m === -1 ? 'mode-btn active-minus' : 'mode-btn';
+  if (isLocked) return;
+  touchMode = m;
+  document.getElementById('btn-mode-plus').className = m === 1 ? 'mode-btn active-plus' : 'mode-btn';
+  document.getElementById('btn-mode-minus').className = m === -1 ? 'mode-btn active-minus' : 'mode-btn';
 }
 
 function toggleLock() {
-isLocked = !isLocked;
-var inputs = document.getElementsByTagName('input');
-var selects = document.getElementsByTagName('select');
-for (var i = 0; i < inputs.length; i++) inputs[i].disabled = isLocked;
-for (var j = 0; j < selects.length; j++) selects[j].disabled = isLocked;
-var btnLock = document.getElementById('btn-lock');
-var banner = document.getElementById('lock-banner');
-if (isLocked) {
-btnLock.innerText = '🔓 잠금 해제';
-btnLock.classList.add('locked');
-banner.style.display = 'block';
-} else {
-btnLock.innerText = '🔒 화면 잠금';
-btnLock.classList.remove('locked');
-banner.style.display = 'none';
-}
+  isLocked = !isLocked;
+  var inputs = document.getElementsByTagName('input');
+  var selects = document.getElementsByTagName('select');
+  for (var i = 0; i < inputs.length; i++) inputs[i].disabled = isLocked;
+  for (var j = 0; j < selects.length; j++) selects[j].disabled = isLocked;
+  var btnLock = document.getElementById('btn-lock');
+  var banner = document.getElementById('lock-banner');
+  if (isLocked) {
+    btnLock.innerText = '🔓 잠금 해제';
+    btnLock.classList.add('locked');
+    banner.style.display = 'block';
+  } else {
+    btnLock.innerText = '🔒 화면 잠금';
+    btnLock.classList.remove('locked');
+    banner.style.display = 'none';
+  }
 }
 
 function resetForm() {
-if (isLocked) { alert("화면이 잠겨 있습니다. '잠금 해제' 후 초기화해 주세요."); return; }
-if (!confirm("모든 스코어, 이름, 구장 정보를 초기화하시겠습니까?")) return;
-try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-var inputs = document.getElementsByTagName('input');
-for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
-document.getElementById('course-select').value = 'A-B';
-document.getElementById('game-date').value = getTodayDateString();
-updateCourseHeaders();
-renderAllTallies();
-checkHoleInOneColor();
-calc();
-saveData();
+  if (isLocked) { alert("화면이 잠겨 있습니다. '잠금 해제' 후 초기화해 주세요."); return; }
+  if (!confirm("모든 스코어, 이름, 구장 정보를 초기화하시겠습니까?")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  var inputs = document.getElementsByTagName('input');
+  for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
+  document.getElementById('course-select').value = 'A-B';
+  document.getElementById('game-date').value = getTodayDateString();
+  updateCourseHeaders();
+  renderAllTallies();
+  checkHoleInOneColor();
+  calc();
+  saveData();
 }
 
 function saveAsImage() {
-if (typeof html2canvas === 'undefined') {
-alert('이미지 저장 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
-return;
-}
-var area = document.getElementById('capture-area');
-var modeBar = document.getElementById('mode-bar');
-modeBar.style.display = 'none';
-html2canvas(area, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(function(canvas) {
-modeBar.style.display = 'flex';
-var link = document.createElement('a');
-link.download = '파크골프_바를정_' + getTodayDateString() + '.jpg';
-link.href = canvas.toDataURL('image/jpeg', 0.95);
-link.click();
-}).catch(function() {
-modeBar.style.display = 'flex';
-alert('이미지 저장 중 오류가 발생했습니다.');
-});
+  if (typeof html2canvas === 'undefined') {
+    alert('이미지 저장 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    return;
+  }
+  var area = document.getElementById('capture-area');
+  var modeBar = document.getElementById('mode-bar');
+  modeBar.style.display = 'none';
+  html2canvas(area, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(function(canvas) {
+    modeBar.style.display = 'flex';
+    var link = document.createElement('a');
+    link.download = '파크골프_바를정_' + getTodayDateString() + '.jpg';
+    link.href = canvas.toDataURL('image/jpeg', 0.95);
+    link.click();
+  }).catch(function() {
+    modeBar.style.display = 'flex';
+    alert('이미지 저장 중 오류가 발생했습니다.');
+  });
 }
 
 // 초기화 실행 (항상 오늘 날짜로 자동 갱신)
@@ -647,14 +647,14 @@ saveData();
 
 // 자고 일어나서 화면을 다시 켰을 때(백그라운드 복귀 시) 날짜 자동 갱신
 document.addEventListener('visibilitychange', function() {
-if (!document.hidden) {
-var todayStr = getTodayDateString();
-var dateEl = document.getElementById('game-date');
-if (dateEl.value !== todayStr) {
-dateEl.value = todayStr;
-saveData();
-}
-}
+  if (!document.hidden) {
+    var todayStr = getTodayDateString();
+    var dateEl = document.getElementById('game-date');
+    if (dateEl.value !== todayStr) {
+      dateEl.value = todayStr;
+      saveData();
+    }
+  }
 });
 
 // 이벤트 연결
@@ -669,32 +669,31 @@ document.getElementById('game-date').addEventListener('input', saveData);
 
 var nameInputs = document.querySelectorAll('.player-name-input');
 for (var n = 0; n < nameInputs.length; n++) {
-nameInputs[n].addEventListener('input', saveData);
+  nameInputs[n].addEventListener('input', saveData);
 }
 
 var parInputs = document.querySelectorAll('.par-val');
 for (var q = 0; q < parInputs.length; q++) {
-parInputs[q].addEventListener('input', onInputChange);
+  parInputs[q].addEventListener('input', onInputChange);
 }
 
 document.getElementById('score-tbody').addEventListener('click', function(e) {
-if (isLocked) return;
-var td = e.target.closest('.split-td');
-if (!td) return;
-var input = td.querySelector('input.score-input');
-var tallyBox = td.querySelector('.tally-box');
-var cur = parseInt(input.value, 10);
-if (isNaN(cur)) cur = 0;
-var next = cur + touchMode;
-if (next < 0) next = 0;
-if (next > 12) next = 12;
-input.value = next === 0 ? '' : next;
-tallyBox.innerHTML = getTallyHTML(next);
-onInputChange();
+  if (isLocked) return;
+  var td = e.target.closest('.split-td');
+  if (!td) return;
+  var input = td.querySelector('input.score-input');
+  var tallyBox = td.querySelector('.tally-box');
+  var cur = parseInt(input.value, 10);
+  if (isNaN(cur)) cur = 0;
+  var next = cur + touchMode;
+  if (next < 0) next = 0;
+  if (next > 12) next = 12;
+  input.value = next === 0 ? '' : next;
+  tallyBox.innerHTML = getTallyHTML(next);
+  onInputChange();
 });
 })();
 </script>
 
 </body>
 </html>
-
